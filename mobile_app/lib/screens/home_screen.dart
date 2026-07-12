@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
-import 'workout_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,7 +13,7 @@ class HomeScreen extends StatelessWidget {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (context) => const LoginScreen(),
+        builder: (_) => const LoginScreen(),
       ),
       (route) => false,
     );
@@ -35,7 +34,6 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -48,9 +46,7 @@ class HomeScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-
-            const SizedBox(height: 5),
-
+            const SizedBox(height: 8),
             Text(
               user?.email ?? "No Email",
               style: const TextStyle(
@@ -58,28 +54,19 @@ class HomeScreen extends StatelessWidget {
                 color: Colors.grey,
               ),
             ),
-
             const SizedBox(height: 30),
 
             Card(
               elevation: 5,
-              child: ListTile(
-                leading: const Icon(
+              child: const ListTile(
+                leading: Icon(
                   Icons.fitness_center,
                   color: Colors.green,
                   size: 35,
                 ),
-                title: const Text("My Workouts"),
-                subtitle: const Text("View and manage workouts"),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (c0ntext) => WorkoutScreen(),
-                    ),
-                  );
-                },
+                title: Text("My Workouts"),
+                subtitle: Text("Use the Workout tab below"),
+                trailing: Icon(Icons.arrow_forward_ios),
               ),
             ),
 
@@ -87,16 +74,15 @@ class HomeScreen extends StatelessWidget {
 
             Card(
               elevation: 5,
-              child: ListTile(
-                leading: const Icon(
+              child: const ListTile(
+                leading: Icon(
                   Icons.show_chart,
                   color: Colors.blue,
                   size: 35,
                 ),
-                title: const Text("Progress"),
-                subtitle: const Text("Track your fitness progress"),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {},
+                title: Text("Progress"),
+                subtitle: Text("Use the Progress tab below"),
+                trailing: Icon(Icons.arrow_forward_ios),
               ),
             ),
 
@@ -104,38 +90,19 @@ class HomeScreen extends StatelessWidget {
 
             Card(
               elevation: 5,
-              child: ListTile(
-                leading: const Icon(
+              child: const ListTile(
+                leading: Icon(
                   Icons.person,
                   color: Colors.orange,
                   size: 35,
                 ),
-                title: const Text("Profile"),
-                subtitle: const Text("Manage your account"),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {},
+                title: Text("Profile"),
+                subtitle: Text("Use the Profile tab below"),
+                trailing: Icon(Icons.arrow_forward_ios),
               ),
             ),
           ],
         ),
-      ),
-
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.fitness_center),
-            label: "Workout",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: "Profile",
-          ),
-        ],
       ),
     );
   }

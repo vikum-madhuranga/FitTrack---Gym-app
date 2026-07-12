@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/workout_model.dart';
 import '../services/firestore_service.dart';
 import 'add_workout_screen.dart';
+import 'edit_workout_screen.dart';
 
 class WorkoutScreen extends StatelessWidget {
   WorkoutScreen({super.key});
@@ -67,21 +68,42 @@ class WorkoutScreen extends StatelessWidget {
                     "${workout.duration} min • ${workout.calories} kcal",
                   ),
 
-                  trailing: IconButton(
-                    icon: const Icon(
-                      Icons.delete,
-                      color: Colors.red,
-                    ),
-                    onPressed: () async {
-                      await firestoreService.deleteWorkout(workout.id);
+                  trailing: Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    IconButton(
+      icon: const Icon(
+        Icons.edit,
+        color: Colors.blue,
+      ),
+      onPressed: () {
+        // Update Screen එකට යන්න
+        Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => EditWorkoutScreen(workout: workout),
+    ),
+  );
 
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Workout Deleted"),
-                        ),
-                      );
-                    },
-                  ),
+      },
+    ),
+    IconButton(
+      icon: const Icon(
+        Icons.delete,
+        color: Colors.red,
+      ),
+      onPressed: () async {
+        await firestoreService.deleteWorkout(workout.id);
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Workout Deleted"),
+          ),
+        );
+      },
+    ),
+  ],
+),
                 ),
               );
             },

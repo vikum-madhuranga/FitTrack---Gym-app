@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
-import 'register_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'home_screen.dart';
+import 'package:flutter/material.dart';
+
+import 'main_screen.dart';
+import 'register_screen.dart';
+
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,34 +19,47 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController passwordController = TextEditingController();
 
   Future<void> loginUser() async {
-  try {
-    await FirebaseAuth.instance.signInWithEmailAndPassword(
-      email: emailController.text.trim(),
-      password: passwordController.text.trim(),
-    );
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const HomeScreen(),
-      ),
-    );
-  } on FirebaseAuthException catch (e) {
-    String message = "Login failed";
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => MainScreen(),
+        ),
+      );
+    } on FirebaseAuthException catch (e) {
+      String message;
 
-    if (e.code == "user-not-found") {
-      message = "No user found for this email";
-    } else if (e.code == "wrong-password" || e.code == "invalid-credential") {
-      message = "Incorrect email or password";
+      switch (e.code) {
+        case "user-not-found":
+          message = "No user found for this email.";
+          break;
+        case "wrong-password":
+        case "invalid-credential":
+          message = "Incorrect email or password.";
+          break;
+        case "invalid-email":
+          message = "Invalid email address.";
+          break;
+        default:
+          message = "Login failed. Please try again.";
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
     }
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
   }
-}
 
   @override
   void dispose() {
@@ -63,7 +78,6 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const SizedBox(height: 40),
 
@@ -121,30 +135,30 @@ class _LoginScreenState extends State<LoginScreen> {
 
             const SizedBox(height: 25),
 
-SizedBox(
-  width: double.infinity,
-  height: 50,
-  child: ElevatedButton(
-    onPressed: loginUser,
-    child: const Text(
-      "Login",
-      style: TextStyle(fontSize: 18),
-    ),
-  ),
-),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                onPressed: loginUser,
+                child: const Text(
+                  "Login",
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+            ),
 
             const SizedBox(height: 20),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text("Don't have an account? "),
+                const Text("Don't have an account?"),
                 TextButton(
                   onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const RegisterScreen(),
+                        builder: (_) => RegisterScreen(),
                       ),
                     );
                   },
